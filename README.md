@@ -43,10 +43,10 @@ Traditional DCRM (Direct Contact Resistance Measurement) testing is **manual, ti
 Our **AI-Powered DCRM Fault Detection System** revolutionizes circuit breaker monitoring by:
 
 ✅ **Automated Analysis** - Instant fault detection using machine learning  
-✅ **Real-Time Monitoring** - 24/7 continuous surveillance with live dashboards  
-✅ **Predictive Maintenance** - Early fault detection before failures occur  
+✅ **Simulation dashboard** - Live visualization of generated synthetic waveforms; not a continuous hardware telemetry system  
+✅ **Fault-classification prototype** - Classifies waveform patterns for experimentation; field predictive-maintenance performance is not established  
 ✅ **Multiple Interfaces** - Web-based analysis + Live monitoring dashboard  
-✅ **High Accuracy** - 100% accuracy on test datasets with confidence scoring  
+✅ **Synthetic-data evaluation** - Reports held-out test results on generated waveforms; results are not validation on real circuit-breaker measurements  
 
 ---
 
@@ -173,20 +173,17 @@ Our **AI-Powered DCRM Fault Detection System** revolutionizes circuit breaker mo
 
 ### **Step 1: Clone Repository**
 ```bash
-git clone https://github.com/yourusername/dcrm-fault-detection.git
-cd dcrm-fault-detection
+git clone https://github.com/akhawattushar/IntelliWork.git
+cd IntelliWork
 ```
 
 ### **Step 2: Install Python Dependencies**
+The Flask API and ML scripts are under `DCRM_Project/`. Install the dependencies from the repository root:
 ```bash
-cd backend
-pip install flask flask-cors numpy scipy scikit-learn joblib
+python -m pip install flask flask-cors numpy scipy scikit-learn joblib pandas matplotlib
 ```
 
-Or use requirements.txt:
-```bash
-pip install -r requirements.txt
-```
+The trained model and synthetic dataset are stored under `DCRM_Project/backend/`.
 
 ### **Step 3: Train AI Model (Optional)**
 ```bash
@@ -348,12 +345,12 @@ Content-Type: application/json
 
 ## 🔮 Future Scope
 
-### **Short-term Enhancements**
-- ✅ ESP32 hardware integration
-- ✅ WebSocket support for real-time data streaming
-- ✅ Database integration (PostgreSQL/MongoDB)
-- ✅ User authentication and multi-user support
-- ✅ Historical data analytics and trends
+### **Potential Next Steps**
+- ESP32 hardware data acquisition and validation
+- WebSocket-based telemetry from physical devices
+- Persistent storage for measurement history
+- Authentication and multi-user access controls
+- Evaluation on measured circuit-breaker data
 
 ### **Long-term Vision**
 - 🚀 Mobile app (Flutter/React Native)
