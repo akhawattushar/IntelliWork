@@ -187,18 +187,19 @@ The trained model and synthetic dataset are stored under `DCRM_Project/backend/`
 
 ### **Step 3: Train AI Model (Optional)**
 ```bash
+cd DCRM_Project/backend
 python train_dcrm_classifier.py
 ```
-This generates `dcrm_fault_classifier_v2.joblib`
+This generates `dcrm_fault_classifier_v2.joblib` in `DCRM_Project/backend/`
 
 ### **Step 4: Start Flask API**
 ```bash
-python dcrm_flask_api.py
+python stream_api.py
 ```
-API starts at `http://localhost:5000`
+The waveform API listens on port `7860` and exposes `/`, `/health`, `/stream`, `/predict`, and `/simulate`.
 
 ### **Step 5: Open Frontend**
-Navigate to `frontend/` folder and open `index_v2.html` in your browser.
+Open the existing monitoring page `monitor_v2.html` using a local static web server. The dashboard calls the waveform API; confirm the configured API URL matches your environment.
 
 Or use a local server:
 ```bash
