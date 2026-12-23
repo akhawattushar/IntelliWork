@@ -1,394 +1,149 @@
-# 🔌 DCRM Fault Detection System
+# IntelliWork — DCRM Fault Detection Prototype
 
-**AI-Powered Circuit Breaker Monitoring & Analysis Platform**
+A web-based prototype for exploring circuit-breaker fault patterns from resistance-waveform data. It combines a Flask prediction API, a Random Forest classifier, and browser dashboards for manual analysis and simulated monitoring.
 
-[![Smart India Hackathon 2025](https://img.shields.io/badge/SIH-2025-blue.svg)](https://www.sih.gov.in/)
-[![Python](https://img.shields.io/badge/Python-3.8+-green.svg)](https://python.org)
-[![Flask](https://img.shields.io/badge/Flask-2.3+-red.svg)](https://flask.palletsprojects.com/)
-[![AI Powered](https://img.shields.io/badge/AI-Powered-purple.svg)](https://scikit-learn.org/)
+> **Scope and limitation:** The current repository includes synthetic waveform generation and a model trained on synthetic data. It is a demonstration/prototype, not a validated industrial predictive-maintenance system. The monitoring stream is simulated; the presence of an interface labelled “hardware mode” does not establish a working ESP32 telemetry integration.
 
----
+## What it does
 
-## 📋 Table of Contents
+- Accepts waveform values for classification through a Flask API.
+- Extracts nine signal features: peak count, peak height, mean, standard deviation, minimum, maximum, plateau duration, maximum slope, and minimum slope.
+- Classifies four synthetic waveform classes: Normal, Spike, Plateau, and Unstable.
+- Provides a browser interface for manual/CSV analysis and a separate simulated monitoring dashboard.
+- Exposes API endpoints for health checks, simulated streaming, prediction, and simulation.
 
-- [Problem Statement](#problem-statement)
-- [Solution Overview](#solution-overview)
-- [Key Features](#key-features)
-- [Technology Stack](#technology-stack)
-- [System Architecture](#system-architecture)
-- [Installation Guide](#installation-guide)
-- [Usage](#usage)
-- [API Documentation](#api-documentation)
-- [Screenshots](#screenshots)
-- [Future Scope](#future-scope)
-- [Team](#team)
-- [License](#license)
+## Architecture
 
----
-
-## 🎯 Problem Statement
-
-**Circuit breaker faults** in electrical distribution systems lead to:
-- ❌ Unplanned power outages
-- ❌ Equipment damage and safety hazards
-- ❌ High maintenance costs
-- ❌ Lack of predictive maintenance capabilities
-
-Traditional DCRM (Direct Contact Resistance Measurement) testing is **manual, time-consuming, and reactive** rather than proactive.
-
----
-
-## 💡 Solution Overview
-
-Our **AI-Powered DCRM Fault Detection System** revolutionizes circuit breaker monitoring by:
-
-✅ **Automated Analysis** - Instant fault detection using machine learning  
-✅ **Simulation dashboard** - Live visualization of generated synthetic waveforms; not a continuous hardware telemetry system  
-✅ **Fault-classification prototype** - Classifies waveform patterns for experimentation; field predictive-maintenance performance is not established  
-✅ **Multiple Interfaces** - Web-based analysis + Live monitoring dashboard  
-✅ **Synthetic-data evaluation** - Reports held-out test results on generated waveforms; results are not validation on real circuit-breaker measurements  
-
----
-
-## ✨ Key Features
-
-### 🔍 **Analysis Module**
-- **CSV File Upload** - Drag & drop support for historical data analysis
-- **Manual Data Input** - Paste comma-separated resistance values
-- **Test Sample Generation** - Generate synthetic waveforms for testing
-- **Instant Results** - Fault detection with confidence scores and extracted features
-
-### 📡 **Real-Time Monitoring Dashboard**
-- **Live Waveform Visualization** - Chart.js powered real-time graphs
-- **Animated Circuit Breaker** - Visual representation with state indicators
-- **Fault Detection Display** - Color-coded alerts with confidence metrics
-- **Statistics Panel** - Total scans, faults detected, uptime, health rate
-- **Alert History** - Comprehensive log of all detected anomalies
-- **Adjustable Monitoring Speed** - Configurable update intervals (0.5s - 5s)
-- **Fault Simulation** - Test with Normal, Spike, Plateau, Unstable signals
-
-### 🤖 **AI/ML Capabilities**
-- **Random Forest Classifier** - 200 estimators with optimized parameters
-- **Feature Extraction** - 9 key features including peaks, slopes, plateaus
-- **Multi-Class Classification** - Detects Normal, Spike, Plateau, Unstable faults
-- **Confidence Scoring** - Probability distribution for all fault types
-- **Trained on Synthetic Data** - 300 samples with noise and variations
-
-### 🎨 **User Interface**
-- **Modern Glassmorphism Design** - Frosted glass effects with backdrop blur
-- **Animated Backgrounds** - Floating gradient orbs and moving grid patterns
-- **Color-Coded Themes** - Purple/Pink for analysis, Teal/Cyan for monitoring
-- **Responsive Design** - Mobile, tablet, and desktop optimized
-- **Smooth Animations** - Hover effects, transitions, loading states
-
----
-
-## 🛠️ Technology Stack
-
-### **Backend**
-- **Python 3.8+** - Core programming language
-- **Flask 2.3+** - Web framework for REST API
-- **Flask-CORS** - Cross-origin resource sharing
-- **Scikit-learn** - Machine learning library
-- **NumPy** - Numerical computations
-- **SciPy** - Signal processing
-- **Joblib** - Model persistence
-
-### **Frontend**
-- **HTML5** - Semantic markup
-- **CSS3** - Modern styling with animations
-- **JavaScript (ES6+)** - Dynamic functionality
-- **Chart.js** - Real-time waveform visualization
-
-### **AI/ML**
-- **Random Forest Classifier** - Ensemble learning method
-- **Feature Engineering** - Peak detection, statistical analysis
-- **Signal Processing** - Savitzky-Golay filtering
-
-### **Future Integration**
-- **ESP32 Microcontroller** - Hardware data acquisition
-- **IoT Sensors** - Real-time DCRM measurements
-- **Cloud Deployment** - Heroku, Vercel, Railway
-
----
-
-## 🏗️ System Architecture
-
-```
-┌─────────────────────────────────────────────────────────┐
-│                    User Interface Layer                  │
-├──────────────────────┬──────────────────────────────────┤
-│   Analysis Page      │   Monitoring Dashboard           │
-│   (index_v2.html)    │   (monitor_v2.html)             │
-│   - Upload CSV       │   - Live Waveform Chart         │
-│   - Manual Input     │   - Circuit Breaker Visual      │
-│   - Test Generation  │   - Real-time Statistics        │
-└──────────┬───────────┴──────────────┬──────────────────┘
-           │                          │
-           ▼                          ▼
-┌─────────────────────────────────────────────────────────┐
-│                    Flask REST API                        │
-│                 (dcrm_flask_api.py)                     │
-├─────────────────────────────────────────────────────────┤
-│  Endpoints:                                             │
-│  - POST /predict   → Analyze waveform                   │
-│  - GET  /health    → API health check                   │
-│  - GET  /          → API information                    │
-└──────────┬──────────────────────────────────────────────┘
-           │
-           ▼
-┌─────────────────────────────────────────────────────────┐
-│              AI Processing Layer                         │
-├─────────────────────────────────────────────────────────┤
-│  1. Feature Extraction                                  │
-│     - Peak detection (SciPy)                            │
-│     - Statistical metrics (NumPy)                       │
-│     - Plateau duration analysis                         │
-│     - Slope calculations                                │
-│                                                          │
-│  2. ML Model (Random Forest)                            │
-│     - 200 decision trees                                │
-│     - 9 input features                                  │
-│     - 4 output classes                                  │
-│     - Confidence scoring                                │
-└──────────┬──────────────────────────────────────────────┘
-           │
-           ▼
-┌─────────────────────────────────────────────────────────┐
-│                 Data Sources                             │
-├─────────────────────────────────────────────────────────┤
-│  Current: Synthetic Data Generation                     │
-│  Future:  ESP32 → DCRM Sensors → WiFi → API            │
-└─────────────────────────────────────────────────────────┘
+```text
+Browser dashboards
+  ├── Analysis UI (index.html / app_v2.js)
+  └── Monitoring UI (monitor_v2.html / monitor_v2.js)
+             │
+             ▼
+Flask API (DCRM_Project/backend/stream_api.py)
+  ├── /health
+  ├── /stream       synthetic waveform stream
+  ├── /predict      classify submitted waveform
+  └── /simulate     generate and classify synthetic waveform
+             │
+             ▼
+Feature extraction → Random Forest model
 ```
 
----
+## Technology
 
-## 📦 Installation Guide
+- **Backend:** Python, Flask, Flask-CORS
+- **ML / signal processing:** scikit-learn, NumPy, SciPy, Joblib
+- **Frontend:** HTML, CSS, JavaScript, Chart.js
+- **Deployment configuration:** Vercel static frontend configuration; Hugging Face Space URL configured in the frontend JavaScript
 
-### **Prerequisites**
-- Python 3.8 or higher
-- pip package manager
-- Modern web browser (Chrome, Firefox, Edge)
+## Run locally
 
-### **Step 1: Clone Repository**
+Use Python 3.8+ and run the backend from its own directory because the API loads the model and dataset using paths relative to the working directory.
+
 ```bash
 git clone https://github.com/akhawattushar/IntelliWork.git
-cd IntelliWork
-```
+cd IntelliWork/DCRM_Project/backend
 
-### **Step 2: Install Python Dependencies**
-The Flask API and ML scripts are under `DCRM_Project/`. Install the dependencies from the repository root:
-```bash
-python -m pip install flask flask-cors numpy scipy scikit-learn joblib pandas matplotlib
-```
+python -m venv .venv
 
-The trained model and synthetic dataset are stored under `DCRM_Project/backend/`.
+# Windows PowerShell
+.venv\\Scripts\\Activate.ps1
+# macOS / Linux
+# source .venv/bin/activate
 
-### **Step 3: Train AI Model (Optional)**
-```bash
-cd DCRM_Project/backend
-python train_dcrm_classifier.py
-```
-This generates `dcrm_fault_classifier_v2.joblib` in `DCRM_Project/backend/`
+python -m pip install --upgrade pip
+python -m pip install flask flask-cors numpy scipy scikit-learn joblib pandas
 
-### **Step 4: Start Flask API**
-```bash
 python stream_api.py
 ```
-The waveform API listens on port `7860` and exposes `/`, `/health`, `/stream`, `/predict`, and `/simulate`.
 
-### **Step 5: Open Frontend**
-Open the existing monitoring page `monitor_v2.html` using a local static web server. The dashboard calls the waveform API; confirm the configured API URL matches your environment.
+The API starts on port **7860** (not 5000):
 
-Or use a local server:
+- `http://127.0.0.1:7860/`
+- `http://127.0.0.1:7860/health`
+- `http://127.0.0.1:7860/stream`
+
+Open a second terminal at the repository root to serve the static frontend:
+
 ```bash
-cd frontend
+cd IntelliWork
 python -m http.server 8000
 ```
-Then visit `http://localhost:8000`
 
----
+Then open:
 
-## 🚀 Usage
+- Analysis UI: `http://127.0.0.1:8000/index.html`
+- Monitoring UI: `http://127.0.0.1:8000/monitor_v2.html`
 
-### **Analysis Mode**
+The JavaScript currently points to the configured Hugging Face backend URL. For local testing, change the `API_URL` constant in both `app_v2.js` and `monitor_v2.js` to `http://127.0.0.1:7860`. The local API must be running for API-backed features to work.
 
-1. **Upload CSV File**
-   - Click browse or drag & drop your CSV file
-   - File should contain resistance measurements
-   - Click "Analyze CSV" button
+## API reference
 
-2. **Manual Input**
-   - Paste comma-separated resistance values
-   - Minimum 10 values required
-   - Click "Analyze Data" button
+### `GET /`
+Returns API name, version, status, and endpoint list.
 
-3. **Generate Test Sample**
-   - Select fault type (Normal, Spike, Plateau, Unstable)
-   - Click "Generate & Analyze"
-   - System creates and analyzes synthetic waveform
+### `GET /health`
+Returns service status and whether the model loaded successfully.
 
-### **Real-Time Monitoring Mode**
+### `GET /stream`
+Generates a synthetic waveform and returns its simulated class and timestamps. This is not live sensor telemetry.
 
-1. Click **"📡 Open Live Monitoring Dashboard"** button
-2. Adjust monitoring speed (0.5s - 5s intervals)
-3. Select fault simulation type
-4. Click **"🚀 Start Monitoring"**
-5. Watch live analysis with:
-   - Real-time waveform chart
-   - Animated circuit breaker
-   - Fault detection alerts
-   - Statistics updates
-   - Alert history
+### `POST /predict`
+Request:
 
----
-
-## 📡 API Documentation
-
-### **Base URL**
-```
-http://localhost:5000
-```
-
-### **Endpoints**
-
-#### 1. Get API Information
-```http
-GET /
-```
-
-**Response:**
 ```json
 {
-  "message": "DCRM Fault Detection API",
-  "version": "1.0",
-  "endpoints": {
-    "/predict": "POST - Analyze waveform",
-    "/health": "GET - Check API health"
-  }
+  "waveform": [2.5, 2.6, 2.4, 2.7, 2.5, 2.6, 2.4, 2.7, 2.5, 2.6]
 }
 ```
 
-#### 2. Health Check
-```http
-GET /health
+Returns a predicted class, class probabilities, extracted features, and a timestamp. The input must contain at least 10 points.
+
+### `POST /simulate`
+Accepts an optional `fault_type` value (`normal`, `spike`, `plateau`, or `unstable`) and returns a generated waveform with its model prediction.
+
+## Model and evaluation
+
+The training script is `DCRM_Project/backend/train_dcrm_classifier.py`. It:
+
+1. Loads `synthetic_dcrm_dataset.csv`.
+2. Extracts the nine features listed above.
+3. Splits the synthetic samples into training and test subsets.
+4. Trains a 200-tree Random Forest classifier.
+5. Prints test-split metrics and saves `dcrm_fault_classifier_v2.joblib`.
+
+Any reported test accuracy is an evaluation on a held-out portion of the synthetic dataset. It must not be presented as accuracy on real circuit-breaker measurements. Real-world performance requires measured, labelled field data and independent validation.
+
+To retrain, run from `DCRM_Project/backend`:
+
+```bash
+python train_dcrm_classifier.py
 ```
 
-**Response:**
-```json
-{
-  "status": "healthy",
-  "model_loaded": true
-}
-```
+## Repository map
 
-#### 3. Predict Fault
-```http
-POST /predict
-Content-Type: application/json
-```
+- `index.html`, `app_v2.js`, `style.css` — analysis interface
+- `monitor_v2.html`, `monitor_v2.js`, `monitor_v2.css` — monitoring dashboard
+- `DCRM_Project/backend/stream_api.py` — Flask API
+- `DCRM_Project/backend/train_dcrm_classifier.py` — model training
+- `DCRM_Project/backend/dcrm_fault_classifier_v2.joblib` — saved model artifact
+- `DCRM_Project/backend/synthetic_dcrm_dataset.csv` — synthetic training dataset
+- `DCRM_Project/Docs/` — deployment and integration notes
 
-**Request Body:**
-```json
-{
-  "waveform": [2.5, 2.6, 2.4, 2.7, ...]
-}
-```
+## Current limitations
 
-**Response:**
-```json
-{
-  "success": true,
-  "predicted_fault": "spike",
-  "confidence": {
-    "normal": 0.00,
-    "spike": 77.00,
-    "plateau": 8.50,
-    "unstable": 14.50
-  },
-  "features_extracted": {
-    "num_peaks": 1,
-    "max_peak_height": 1.000,
-    "mean": 0.089,
-    "std": 0.110,
-    "plateau_duration": 10,
-    "max_slope": 0.3872,
-    "min_slope": -0.2341
-  }
-}
-```
+- The classifier is trained using synthetic data; real-device validation is not documented here.
+- The `/stream` endpoint generates synthetic waveforms.
+- The UI's hardware-mode presentation should not be interpreted as proof of a connected ESP32 data pipeline.
+- Confidence values are model probabilities, not calibrated guarantees of fault certainty.
+- The frontend's hosted API URL is configured in JavaScript; hosted service availability can change independently of this repository.
 
----
+## Project context
 
-## 📸 Screenshots
+Developed as a Smart India Hackathon 2025 project. The repository documents a prototype and its current implementation; proposed future integrations are not described as completed features.
 
-### Analysis Page
-![Analysis Page](screenshots/analysis_page.png)
-- Modern UI with gradient animations
-- Three upload options
-- Instant results display
+## Links
 
-### Real-Time Monitoring Dashboard
-![Monitoring Dashboard](screenshots/monitoring_dashboard.png)
-- Live waveform chart
-- Animated circuit breaker
-- Statistics panel
-- Alert history
-
-### Fault Detection Results
-![Results](screenshots/fault_results.png)
-- Confidence scores with progress bars
-- Extracted features display
-- Color-coded fault indicators
-
----
-
-## 🔮 Future Scope
-
-### **Potential Next Steps**
-- ESP32 hardware data acquisition and validation
-- WebSocket-based telemetry from physical devices
-- Persistent storage for measurement history
-- Authentication and multi-user access controls
-- Evaluation on measured circuit-breaker data
-
-### **Long-term Vision**
-- 🚀 Mobile app (Flutter/React Native)
-- 🚀 Advanced ML models (LSTM, Transformer)
-- 🚀 Predictive maintenance scheduling
-- 🚀 Multi-sensor support (temperature, vibration)
-- 🚀 Cloud deployment with auto-scaling
-- 🚀 Integration with SCADA systems
-- 🚀 Anomaly detection for multiple fault types
-- 🚀 Report generation and export features
-
----
-
----
-
-## 📄 License
-
-This project is developed for **Smart India Hackathon 2025**.
-
----
-
-## 🙏 Acknowledgments
-
-- Smart India Hackathon organizing committee
-- RGIPT, Jais
-- Open-source libraries: Flask, Scikit-learn, Chart.js
-- Inspiration from modern UI design trends
-
----
-
-## 📞 Contact
-
-For queries related to this project:
-- **Email:** akhawattushar@gmail.com
-- **GitHub:** https://github.com/akhawattushar
-- **LinkedIn:** www.linkedin.com/in/tushar-singh-akhawat-9a4848341
-
----
-
-**Made with ❤️ for Smart India Hackathon 2025**
+- [GitHub repository](https://github.com/akhawattushar/IntelliWork)
+- [GitHub profile](https://github.com/akhawattushar)
