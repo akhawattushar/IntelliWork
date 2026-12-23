@@ -43,10 +43,10 @@ Traditional DCRM (Direct Contact Resistance Measurement) testing is **manual, ti
 Our **AI-Powered DCRM Fault Detection System** revolutionizes circuit breaker monitoring by:
 
 ✅ **Automated Analysis** - Instant fault detection using machine learning  
-✅ **Real-Time Monitoring** - 24/7 continuous surveillance with live dashboards  
-✅ **Predictive Maintenance** - Early fault detection before failures occur  
+✅ **Simulation dashboard** - Live visualization of generated synthetic waveforms; it does not represent continuous physical-device telemetry  
+✅ **Fault-classification prototype** - Classifies waveform patterns for experimentation; field predictive-maintenance performance has not been established  
 ✅ **Multiple Interfaces** - Web-based analysis + Live monitoring dashboard  
-✅ **High Accuracy** - 100% accuracy on test datasets with confidence scoring  
+✅ **Synthetic-data evaluation** - The training script evaluates a held-out split of generated waveforms; this is not validation on real circuit-breaker measurements  
 
 ---
 
@@ -58,7 +58,7 @@ Our **AI-Powered DCRM Fault Detection System** revolutionizes circuit breaker mo
 - **Test Sample Generation** - Generate synthetic waveforms for testing
 - **Instant Results** - Fault detection with confidence scores and extracted features
 
-### 📡 **Real-Time Monitoring Dashboard**
+### 📡 **Simulated Waveform Monitoring Dashboard**
 - **Live Waveform Visualization** - Chart.js powered real-time graphs
 - **Animated Circuit Breaker** - Visual representation with state indicators
 - **Fault Detection Display** - Color-coded alerts with confidence metrics
@@ -128,12 +128,13 @@ Our **AI-Powered DCRM Fault Detection System** revolutionizes circuit breaker mo
            ▼                          ▼
 ┌─────────────────────────────────────────────────────────┐
 │                    Flask REST API                        │
-│                 (dcrm_flask_api.py)                     │
+│                    (stream_api.py)                      │
 ├─────────────────────────────────────────────────────────┤
 │  Endpoints:                                             │
-│  - POST /predict   → Analyze waveform                   │
-│  - GET  /health    → API health check                   │
-│  - GET  /          → API information                    │
+│  - GET  /stream    → Generate synthetic waveform        │
+│  - POST /predict   → Classify a supplied waveform        │
+│  - POST /simulate  → Generate and classify a waveform    │
+│  - GET  /health    → API health check                    │
 └──────────┬──────────────────────────────────────────────┘
            │
            ▼
@@ -173,19 +174,14 @@ Our **AI-Powered DCRM Fault Detection System** revolutionizes circuit breaker mo
 
 ### **Step 1: Clone Repository**
 ```bash
-git clone https://github.com/yourusername/dcrm-fault-detection.git
-cd dcrm-fault-detection
+git clone https://github.com/akhawattushar/IntelliWork.git
+cd IntelliWork
 ```
 
 ### **Step 2: Install Python Dependencies**
+From the repository root, install the dependencies used by the DCRM scripts:
 ```bash
-cd backend
-pip install flask flask-cors numpy scipy scikit-learn joblib
-```
-
-Or use requirements.txt:
-```bash
-pip install -r requirements.txt
+python -m pip install flask flask-cors numpy scipy scikit-learn joblib pandas matplotlib
 ```
 
 ### **Step 3: Train AI Model (Optional)**
@@ -348,12 +344,12 @@ Content-Type: application/json
 
 ## 🔮 Future Scope
 
-### **Short-term Enhancements**
-- ✅ ESP32 hardware integration
-- ✅ WebSocket support for real-time data streaming
-- ✅ Database integration (PostgreSQL/MongoDB)
-- ✅ User authentication and multi-user support
-- ✅ Historical data analytics and trends
+### **Potential Next Steps**
+- ESP32 hardware data acquisition and validation
+- WebSocket-based telemetry from physical devices
+- Persistent storage for measurement history
+- Authentication and multi-user access controls
+- Evaluation on measured circuit-breaker data
 
 ### **Long-term Vision**
 - 🚀 Mobile app (Flutter/React Native)
@@ -367,16 +363,9 @@ Content-Type: application/json
 
 ---
 
-## 👥 Team
+## 👥 Project Context
 
-**Team Name:** [Your Team Name]
-
-| Name | Role | Contact |
-|------|------|---------|
-| [Member 1] | Team Lead, Backend Developer | [email] |
-| [Member 2] | Frontend Developer | [email] |
-| [Member 3] | ML Engineer | [email] |
-| [Member 4] | Hardware Integration | [email] |
+This prototype was developed for Smart India Hackathon 2025. The current repository documents waveform classification on generated data and a browser-based monitoring simulation. Physical ESP32/DCRM acquisition is listed as future integration, not a current capability.
 
 ---
 
